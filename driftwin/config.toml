@@ -1,0 +1,53 @@
+# driftwin — конфиг, повторяет имена ключей driftwm (config.reference.toml)
+# "middle ground" вариант: композитинг делает штатный DWM, этот процесс только
+# хранит виртуальный холст и двигает окна. Потребление ~5 МБ RAM, ~0% CPU в простое.
+
+mod_key = "win"          # win | alt | ctrl  ("mod" в биндингах ниже)
+
+# --- навигация (как [navigation] в driftwm) ---
+trackpad_speed = 1.5
+mouse_speed    = 1.0
+drift          = 0.5     # инерция камеры после отпускания мыши (0..1)
+camera_speed   = 0.3     # плавность догона камеры (0.01..1)
+pan_step       = 100     # px за нажатие mod+стрелка
+nudge_step     = 20      # px за move_to_snap
+
+# --- зум (как [zoom] в driftwm; max>1 — наше отличие от driftwm) ---
+step    = 1.1
+min     = 0.2
+max     = 2.0
+fit_padding = 80
+
+# --- снап (как [snap] в driftwm) ---
+enabled     = true
+gap         = 12.0   # зазор между прилипшими окнами
+distance    = 24.0   # радиус притяжения
+break_force = 32.0   # усилие чтобы оторваться от снапа
+corners     = true   # выравнивать и параллельные края
+
+# --- хоткеи (строки вида "mod+shift+j") ---
+zoom_in  = "mod+="
+zoom_out = "mod+-"
+zoom_reset = "mod+0"
+zoom_to_fit = "mod+w"
+zoom_to_fit_snapped = "mod+shift+w"
+
+focus_nearest_up    = "mod+i"
+focus_nearest_down  = "mod+k"
+focus_nearest_left  = "mod+j"
+focus_nearest_right = "mod+l"
+
+move_to_snap_up    = "mod+shift+i"
+move_to_snap_down  = "mod+shift+k"
+move_to_snap_left  = "mod+shift+j"
+move_to_snap_right = "mod+shift+l"
+
+center_window = "mod+c"
+close_window  = "mod+q"
+quit          = "mod+shift+q"
+
+set_bookmark  = "mod+shift+b "   # + цифра 0-9
+go_to_bookmark = "mod+b "        # + цифра 0-9
+
+# мышь: mod+ЛКМ по пустому месту — панорамирование с инерцией
+# колесо — вертикаль, mod+колесо — зум под курсором, mod+стрелки — пан
